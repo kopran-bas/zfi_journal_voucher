@@ -1,0 +1,24 @@
+specVersion: "4.0"
+metadata:
+  name: zfijournalvoucher
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: BAS_CONNECT_NEW
+          url: https://my430786.s4hana.cloud.sap
+          scp: true
+          authenticationType: reentranceTicket
+        app:
+          name: ZC_JOURNAL_V
+          package: ZFI_JOURNAL_VOUCHER_PRINT
+          transport: D0OK901144
+        exclude:
+          - /test/
